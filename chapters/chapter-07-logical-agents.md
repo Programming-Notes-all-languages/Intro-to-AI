@@ -292,6 +292,25 @@ Modus ponens is sound, but **modus ponens alone is not complete for unrestricted
 
 “Backward modus ponens,” inferring $P$ from $Q$ and $P \Rightarrow Q$, is **unsound**. This is the fallacy of **affirming the consequent**: $P$ can be false while $Q$ and the implication are true. Wet ground, for instance, does not prove that it rained.
 
+<details>
+<summary>Example — Question bank problem 2: entailment and derivation</summary>
+
+For a knowledge base KB and a sentence $\alpha$, why distinguish whether KB entails $\alpha$ from whether an inference algorithm derives it? Can a sentence be entailed but not derived, or derived but not entailed?
+
+<details>
+<summary>Solution</summary>
+
+**Entailment** asks whether the sentence must be true in every situation where the KB is true. **Derivation** asks whether a particular algorithm can produce the sentence from the KB. The first describes what follows logically; the second describes what the chosen procedure can find.
+
+**Entailed but not derived:** Suppose the KB says “If it is raining, the sidewalk is wet” and “It is raining.” The sidewalk must be wet. An algorithm that only copies existing KB statements and stops misses this conclusion, so it is incomplete. But a different algorithm using modus ponens *can* derive that the sidewalk is wet. Derivability depends on the algorithm.
+
+**Derived but not entailed:** Suppose the KB says only “If it is raining, the sidewalk is wet.” An incorrect algorithm might conclude that the sidewalk is wet from this conditional alone. But it could be dry when it is not raining, so the conclusion is not entailed. An algorithm that derives a non-entailed conclusion is unsound.
+
+Soundness rules out unsupported conclusions; completeness rules out missing entailed conclusions within the algorithm's intended scope. Both are needed to ensure that derivation matches entailment.
+
+</details>
+</details>
+
 ## Day 7 — PL Semantics and Inference (Lecture)
 
 ### 13. Evaluating a Formula Is Not Proving It
