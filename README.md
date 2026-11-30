@@ -24,12 +24,12 @@ Textbook: *Artificial Intelligence: A Modern Approach* (4th ed.), Russell & Norv
 | 13 | Probabilistic reasoning: Bayesian networks | — |
 | 14 | Reasoning over time: HMMs, Kalman filters | — |
 | 15 | Simple decisions: utility theory | — |
-| 16 | Making complex decisions: MDPs, policies, Bellman equations, value and policy iteration | [Chapter 16](chapters/chapter-16-making-complex-decisions.md) (§16.1 selections, §§16.2.1–16.2.2 · Days 9–10) |
+| 16 | Making complex decisions: MDPs, policies, Bellman equations, value and policy iteration | [Chapter 16](chapters/chapter-16-making-complex-decisions.md) (§16.1 selections, §§16.2.1–16.2.2 · Days 9–11) |
 | 17 | Multiagent decision making | — |
 | 18 | Probabilistic programming | — |
-| 19 | Learning from examples: supervised methods | — |
+| 19 | Learning from examples: classification, k-NN, perceptrons, logistic regression | [Chapter 19](chapters/chapter-19-learning-from-examples.md) (§§19.1–19.2, §§19.4, 19.6–19.7 selections · Days 12–13) |
 | 20 | Knowledge in learning | — |
-| 21 | Learning probabilistic models: EM algorithm | — |
+| 21 | Learning probabilistic models: clustering and Gaussian mixtures | [Chapter 21](chapters/chapter-21-learning-probabilistic-models.md) (§21.3.1 connection · Days 12–13) |
 | 22 | Deep learning: CNNs, RNNs, backpropagation | — |
 | 23 | Reinforcement learning: model-based learning, TD, Q-learning, exploration, approximation | [Chapter 23](chapters/chapter-23-reinforcement-learning.md) (§§23.1–23.4 selections · Days 10–11) |
 | 24–25 | Natural language processing & transformers | — |

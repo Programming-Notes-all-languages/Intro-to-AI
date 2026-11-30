@@ -75,7 +75,13 @@ $$
 
 For a terminal successor, the future-value term is zero. The maximum is part of the **learning target**: it does not require the agent to have actually chosen that best successor action. Thus the behavior used to collect samples may differ from the greedy policy being learned; this is **off-policy** learning.
 
-The model-based counterpart averages over all successor states using known or estimated transition probabilities. Q-learning uses an observed successor instead; frequent outcomes influence updates more often through sampling.
+The lecture first presents **Q-value iteration**, a model-based planning backup. Starting with $Q_0(s,a)=0$, each synchronous sweep computes:
+
+$$
+Q_{k+1}(s,a)=\sum_{s'\in S}T(s,a,s')\left[R(s,a,s')+\gamma\max_{a'\in A(s')}Q_k(s',a')\right].
+$$
+
+For a terminal successor, use zero continuation value. This backup averages over all successors using the model and then stores one value per state–action pair. Q-learning instead updates the experienced pair from an observed successor; frequent outcomes influence updates more often through sampling. It does not require a synchronous sweep or an explicitly learned transition model.
 
 For tabular Q-learning in a finite discounted MDP with bounded rewards, standard convergence conditions include visiting every relevant state–action pair infinitely often and suitable per-pair learning rates: their sums diverge while their squared sums converge. These are asymptotic conditions, not a guarantee that a short training run or arbitrary exploration schedule has found the optimal policy.
 
@@ -159,7 +165,7 @@ L(w)=\frac{1}{2}(y-\widehat{y})^2,
 \qquad \widehat{y}=\sum_{i=1}^{n}w_i f_i.
 $$
 
-The gradient is the vector of partial derivatives and points toward the greatest local increase in loss. Gradient descent moves the weights in the opposite direction. With a linear prediction and fixed target, the update is:
+For several fixed training examples, least squares minimizes the **sum of squared residuals** across examples; the factor $1/2$ is a convenient scaling convention. The gradient is the vector of partial derivatives and points toward the greatest local increase in loss. Gradient descent moves the weights in the opposite direction. With a linear prediction and fixed target, the update is:
 
 $$
 w_i\leftarrow w_i-\alpha\frac{\partial L}{\partial w_i}=
@@ -179,6 +185,7 @@ Approximate Q-learning has this same form when its sampled TD target is held fix
 | Direct evaluation | average observed returns after state visits |
 | TD target | sampled immediate reward plus discounted estimated successor value |
 | Bootstrapping | updating an estimate using another estimate |
+| Q-value iteration | model-based sweeps average over successors to update action values |
 | Q-learning | model-free, off-policy action-value learning using a greedy successor target |
 | Epsilon-greedy | sometimes act randomly; otherwise choose a current best action |
 | $\epsilon$, $\gamma$, $\alpha$ | exploration probability, discount factor, learning rate, respectively |

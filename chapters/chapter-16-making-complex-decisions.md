@@ -4,7 +4,7 @@
 
 **Sections:** 16.1 Sequential Decision Problems, introduction and §§16.1.1–16.1.2 (pp. 552–559) · 16.2.1 Value Iteration (pp. 562–566) · 16.2.2 Policy Iteration (pp. 566–568).
 
-**Class notes:** *Day 9 — Probability Theory + Markov Decision Processes*, slides 44–90 · *Day 10 — MDP & Value Iteration*, slides 1–57. Reinforcement learning from the rest of Day 10 appears in [Chapter 23](chapter-23-reinforcement-learning.md).
+**Class notes:** *Day 9 — Probability Theory + Markov Decision Processes*, slides 44–90 · *Day 10 — MDP & Value Iteration*, slides 1–57 · *Day 11 — Reinforcement Learning*, slides 3–8 (review). Reinforcement learning from Days 10–11 appears in [Chapter 23](chapter-23-reinforcement-learning.md).
 
 ## Section 16.1 — Sequential Decision Problems
 
