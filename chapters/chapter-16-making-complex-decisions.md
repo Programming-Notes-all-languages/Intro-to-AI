@@ -92,6 +92,27 @@ These are changes in optimal behavior under an **expected-return objective**, no
 
 A positive living reward does **not always** make endless looping optimal. The answer depends on terminal rewards, discounting, and whether safe continued reward is possible. With no discount, a sustainable positive-reward loop can yield infinite return; with $\gamma<1$, its discounted return is finite and must still be compared with exiting.
 
+<details>
+<summary>Example — Question bank problem 4: equally appealing exits</summary>
+
+In the question bank's deterministic grid, start at the bottom-left square of a 4-by-3 grid. The wall is at column 2, row 2; the +1 exit is at column 4, row 3; and the −1 exit is directly below it. Entering either exit ends the game. What living reward makes the exits equally appealing?
+
+<details>
+<summary>Solution</summary>
+
+**Deterministic** means there is no random slippage: an available move has its intended outcome. It does not by itself specify discounting. Since the question does not give a discount factor, assume an undiscounted return ($\gamma=1$).
+
+The shortest route to −1 is east, east, east, north: **4 moves**. The shortest route to +1 is north, north, east, east, east: **5 moves**. The agent cannot travel through the wall or through the −1 exit to reach +1, because entering an exit ends the game.
+
+Let $r$ be the living reward. Under the textbook convention, an ordinary transition earns $r$, while the final transition earns the exit reward instead. The −1 route therefore gives $3r - 1$, and the +1 route gives $4r + 1$. Set these equal and solve: $4r + 1 = 3r - 1$, so **$r = -2$**. Both totals are −7.
+
+The +1 exit is worth 2 points more, but takes one additional move. A living reward of −2 offsets that advantage. The exit reward must be included once in the total; otherwise the difference between the exits is lost.
+
+In our walkthrough we instead assumed that the final move also earns $r$: the totals are $5r + 1$ and $4r - 1$. They both equal −9 at $r = -2$. That alternative gives the same threshold because it adds one $r$ to both routes, but the absolute totals depend on the reward convention.
+
+</details>
+</details>
+
 ### 6. Reward Timing and Discounted Return
 
 Count each reward at the transition or state where the model says it occurs. Do not combine incompatible conventions.
