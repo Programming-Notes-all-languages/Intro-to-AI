@@ -265,6 +265,40 @@ The conclusion $A \land C$ cannot hold because $A$ is false. Distinguish the **p
 </details>
 </details>
 
+<details>
+<summary>Example — Question bank problem 3: breeze and pit inference</summary>
+
+The knowledge base contains five statements:
+
+1. $\neg P_{1,1}$
+2. $B_{1,1} \leftrightarrow (P_{1,2} \lor P_{2,1})$
+3. $B_{2,1} \leftrightarrow (P_{1,1} \lor P_{2,2} \lor P_{3,1})$
+4. $\neg B_{1,1}$
+5. $B_{2,1}$
+
+Prove that $\neg P_{1,2}$ and $\neg P_{2,1}$. Here $P$ denotes a pit and $B$ a breeze at the indexed square.
+
+<details>
+<summary>Solution</summary>
+
+All five lines are given, but this proof needs only lines 2 and 4. For a compact trace, let $A$ mean $B_{1,1}$, let $X$ mean $P_{1,2}$, and let $Y$ mean $P_{2,1}$. The two useful premises are then $A \leftrightarrow (X \lor Y)$ and $\neg A$.
+
+| Step | Statement | Reason |
+|---|---|---|
+| 1 | $(A \to (X \lor Y)) \land ((X \lor Y) \to A)$ | Biconditional elimination: rewrite both directions. |
+| 2 | $(\neg A \lor (X \lor Y)) \land (\neg(X \lor Y) \lor A)$ | Implication elimination on each direction; negate the entire antecedent. |
+| 3 | $(\neg A \lor (X \lor Y)) \land ((\neg X \land \neg Y) \lor A)$ | De Morgan's law on the second direction. |
+| 4 | $(\neg X \land \neg Y) \lor A$ | Conjunction elimination: the second half of a true AND is true. |
+| 5 | $\neg X \land \neg Y$ | Disjunctive syllogism with the given $\neg A$: the $A$ alternative is false. |
+| 6 | $\neg X$ and $\neg Y$ | Conjunction elimination: each part of a true AND is true. |
+
+Thus the goals are **$\neg P_{1,2}$ and $\neg P_{2,1}$**. The student's observation in step 5 avoids distributing the OR over the AND: the entire no-pits conjunction is already the other alternative.
+
+**Rule-scope note:** conjunction elimination and disjunctive syllogism are standard sound inference rules used in this explanation, but they are not explicitly listed in the question's equivalence table. If the instructor requires a proof using only the stated equivalences and modus ponens, verify the permitted rule set rather than treating those two extra rules as explicitly supplied.
+
+</details>
+</details>
+
 ### 12. Derivation, Soundness, and Completeness
 
 > **Definition (Derivation).** A formula is derivable when the chosen inference procedure can produce it from the KB. Write $\mathrm{KB} \vdash_i f$ for derivation by procedure $i$.
