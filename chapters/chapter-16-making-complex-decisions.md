@@ -113,6 +113,44 @@ In our walkthrough we instead assumed that the final move also earns $r$: the to
 </details>
 </details>
 
+<details>
+<summary>Example — Question bank problem 5: match living rewards to policies</summary>
+
+In the same 4-by-3 grid, moves are stochastic: the intended direction occurs with probability 0.8, and each perpendicular direction with probability 0.1. A blocked move leaves the agent in the same square. Entering +1 or −1 ends the game. Match these four pictured policies to the supplied living-reward options. An arrow is the action chosen in that square; a star marks the flexible actions shown in policy (iv).
+
+```text
+Policy (i)              Policy (ii)
+→  →  →  +1             →  →  →  +1
+↑  #  →  -1             ↑  #  ↑  -1
+→  →  →  ↑              ↑  →  ↑  ↑
+
+Policy (iii)            Policy (iv)
+→  →  →  +1             *  *  ←  +1
+↑  #  ←  -1             *  #  ←  -1
+↑  ←  ←  ↓              *  *  *  ↓
+```
+
+Here `#` is the wall. Options: (i) $-0.0274 < r < 0$; (ii) $r > 0$; (iii) $r < -1.6497$; (iv) $-0.7311 < r < -0.4526$.
+
+<details>
+<summary>Solution</summary>
+
+**An arrow is a choice, not a cost.** The living reward $r$ is received on ordinary nonterminal transitions; the exit reward is received once when entering an exit. Different directions do not themselves have different living rewards. Slippage means a chosen arrow can lead to different outcomes, so evaluate the policy from the state actually reached.
+
+| Policy | Reward option | How to recognize it |
+|---|---|---|
+| (i), upper-left | (iii): very negative | Both arrows adjacent to −1 aim into it. Extra time is so costly that the agent sometimes prefers the nearest exit, even −1. |
+| (ii), upper-right | (iv): moderately negative | Left of −1 it aims up toward +1, but below −1 it aims into −1. It is less willing to spend extra time avoiding −1 than policy (iii). |
+| (iii), lower-left | (i): slightly negative | The arrows near −1 point away from it, while the top row leads toward +1. Extra steps cost little, making a cautious route more appealing. |
+| (iv), lower-right | (ii): positive | Arrows near both exits point away, allowing the agent to keep receiving living rewards rather than ending the game. |
+
+For example, from the square left of −1 in policy (iii), choosing left cannot slip backward into −1 on that move: the possible outcomes are left, up, and down. A slightly negative $r$ makes the extra time spent avoiding the bad exit relatively inexpensive. From the square **below** −1, policy (iii) points down, not left; hitting the boundary leaves the agent in place.
+
+The figure and supplied ranges support this qualitative matching; they do not reveal the numerical range endpoints by inspection. The textbook's corresponding policies use undiscounted total rewards. In other models a positive living reward does not automatically imply avoiding an exit: discounting, exit rewards, and whether safe continued reward is possible also matter.
+
+</details>
+</details>
+
 ### 6. Reward Timing and Discounted Return
 
 Count each reward at the transition or state where the model says it occurs. Do not combine incompatible conventions.
