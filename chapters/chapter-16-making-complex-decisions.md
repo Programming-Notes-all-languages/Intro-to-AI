@@ -259,6 +259,30 @@ $$
 **Max returns a value; argmax identifies an action.** Choose any maximizing action when there is a tie. With a value table alone, policy extraction requires a one-step backup using $T$ and $R$; a Q-table already scores the actions directly.
 
 <details>
+<summary>Example — Question bank problem 6: max versus weighted average</summary>
+
+Why does the Bellman equation maximize over action values when computing $V^{\ast}(s)$, but take a probability-weighted average over possible outcomes when computing $Q^{\ast}(s,a)$? Why not maximize over outcomes or average over all actions instead?
+
+<details>
+<summary>Solution</summary>
+
+An **MDP** models states, available actions, their possible outcomes and probabilities, and rewards. Reinforcement learning is a way to learn how to act through experience; an MDP can also be solved by planning when its model is known.
+
+- $V^{\ast}(s)$ is the best expected total return from state $s$. It is a **number**, not the action itself.
+- $Q^{\ast}(s,a)$ is the expected total return when action $a$ is taken first in $s$, followed by optimal choices afterward. It considers **all possible outcomes of that one action**, not just one outcome or its immediate reward.
+
+**Why maximize over actions?** The agent can choose which action to take, so an optimal agent selects the largest action value. For example, if North has action value 5 and East has action value 3, the state value is 5; North is the best action. These values are illustrative, not values supplied by the question.
+
+**Why average over outcomes?** Once the agent chooses an action, the environment determines which outcome occurs. If North succeeds with probability 0.8 and slips west or east with probability 0.1 each, all three outcomes contribute according to their probabilities. Taking the maximum instead would incorrectly treat the best outcome as if the agent could choose it. Each outcome's contribution includes the immediate reward and the discounted optimal value of the state actually reached.
+
+**Why not average over actions for the optimal state value?** A weighted average over actions would evaluate a specified randomized policy, such as choosing North 70% of the time and East 30% of the time. It does not generally equal the value obtained by choosing the best action.
+
+The maximum is not absent from the future: after the environment produces a successor state, $V^{\ast}(s')$ represents optimal choices from that state onward. See the Bellman equations immediately above for the full expressions.
+
+</details>
+</details>
+
+<details>
 <summary>Example — One-step action values with uncertain outcomes</summary>
 
 *Original practice modeled on the Day 9 MDP material.*
