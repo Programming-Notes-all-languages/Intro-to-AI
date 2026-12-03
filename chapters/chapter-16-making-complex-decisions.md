@@ -343,6 +343,42 @@ Do not use a newly updated neighbor halfway through a synchronous sweep. In-plac
 
 With zero initialization, successive sweeps reproduce the time-limited values above. Immediate-reward information spreads through predecessor states as the number of backups increases.
 
+<details>
+<summary>Example — Question bank problem 8: three gridworld backups</summary>
+
+The question supplies four value-iteration pictures, from iteration 0 through iteration 3, with noise 0.2, discount 0.9, and living reward 0. Explain the 0.78 value left of +1 and calculate the neighboring 0.52 and 0.43 values discussed below.
+
+An intended movement occurs with probability 0.8, with 0.1 for each perpendicular slip; no slip goes directly backward. A wall or boundary leaves the agent in the same square. The equal sideways split follows the gridworld rule in question 5, which question 8 does not restate.
+
+<details>
+<summary>Solution</summary>
+
+The supplied diagrams show the following values. `#` is the wall. Always use the **previous completed iteration**, not values just calculated in the current sweep.
+
+```text
+Iteration 1             Iteration 2             Iteration 3
+0.00  0.00  0.00  1.00  0.00  0.00  0.72  1.00  0.00  0.52  0.78  1.00
+0.00    #   0.00 -1.00  0.00    #   0.00 -1.00  0.00    #   0.43 -1.00
+0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+```
+
+**Reward timing matters.** In iteration 0 the displayed +1 and −1 squares are zero; they become +1 and −1 in iteration 1. This is consistent with treating them as **pre-exit reward squares** whose exit action pays the displayed reward, rather than as already-terminal states with zero continuation value. Ordinary moves have zero immediate reward. Thus the continuation value of a reward square is discounted on entry; do not also add its exit reward immediately. This differs from the textbook's transition-into-terminal convention used earlier in these notes.
+
+**First, where does 0.72 come from?** For the square immediately left of +1, choose East and use iteration 1. East reaches +1 with probability 0.8; a North slip hits the boundary and stays in the starting square; a South slip reaches the square below. The latter two iteration-1 values are zero. The calculation is 0.9 × [0.8 × 1.00 + 0.1 × 0.00 + 0.1 × 0.00] = **0.72**.
+
+**Now calculate the three highlighted iteration-3 values** from iteration 2:
+
+| Square being updated | Chosen action | Intended outcome: probability, old value | Sideways outcomes: probability, old value | Backup calculation |
+|---|---|---|---|---|
+| Left of +1 | East | East: 0.8, 1.00 | North hits boundary and stays: 0.1, 0.72; South: 0.1, 0.00 | 0.9 × [0.8(1.00) + 0.1(0.72) + 0.1(0.00)] = 0.7848 ≈ **0.78** |
+| Two squares left of +1 | East | East: 0.8, 0.72 | North hits boundary: 0.1, 0.00; South hits wall: 0.1, 0.00 | 0.9 × [0.8(0.72) + 0.1(0.00) + 0.1(0.00)] = 0.5184 ≈ **0.52** |
+| Below the 0.72 square | North | North: 0.8, 0.72 | West hits wall: 0.1, 0.00; East reaches −1: 0.1, −1.00 | 0.9 × [0.8(0.72) + 0.1(0.00) + 0.1(−1.00)] = 0.4284 ≈ **0.43** |
+
+When a move hits a wall or boundary, use the old value of the **starting square**, because the agent stays there. The 0.8 probability belongs to the **chosen direction**, not automatically to the largest value. Each displayed backup is the maximum over all four actions for that square.
+
+</details>
+</details>
+
 ### 10. Convergence and Stopping
 
 > **Convergence guarantee.** For a finite MDP with bounded rewards and $0\le\gamma<1$, value iteration converges to the unique optimal value function. The optimal policy need not be unique.
